@@ -255,8 +255,8 @@ public class C4List<VarType> extends C4<VarType, ElleHistoryLoader.ElleValue> {
                     }
 
                     if (!writeNode.equals(node)) {
-                        // in different txn
-                        if (internalWrites.contains(write)) {
+                        // in different txn, and v should be the last element in the read list
+                        if (internalWrites.contains(write) && read.getValue().getLastElement().equals(v)) {
                             // find intermediate write
                             findTAP(TAP.IntermediateRead);
                         }
